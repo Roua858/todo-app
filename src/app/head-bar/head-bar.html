@@ -1,0 +1,13 @@
+<!-- III-3 : le head-bar -->
+<header>
+  <div class="bar">
+    <h1>My Todo List</h1>
+    <nav>
+      <a class="btn btn-dark" routerLink="/todos">Todos</a>
+      <button class="btn btn-dark" type="button" (click)="newTodo()">New</button>
+      <!-- Sign in devient Sign out quand l'utilisateur est connecté -->
+      <a class="btn btn-dark" routerLink="/login" *ngIf="!auth.isLoggedIn()">Sign in</a>
+      <button class="btn btn-dark" type="button" *ngIf="auth.isLoggedIn()" (click)="signOut()">Sign out</button>
+    </nav>
+  </div>
+</header>

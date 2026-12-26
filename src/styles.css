@@ -1,0 +1,29 @@
+@import "bootstrap/dist/css/bootstrap.css";
+@import "@fontsource-variable/bricolage-grotesque";
+
+/* Couleurs du site */
+:root {
+  --pink: #d4246c;
+  --ink: #2a1224;
+  --soft: #6d5265;
+  --tint: #fbe3ec;
+  --bs-body-font-family: 'Bricolage Grotesque Variable', Arial, sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: #f7eaf0;
+}
+
+:focus-visible { outline: 3px solid var(--pink) !important; outline-offset: 2px; }
+
+h2 { margin: 0; font-size: 28px; font-weight: 800; }
+
+/* Formulaires : partagés par New task, Update task et Sign in */
+form label { display: block; margin: 14px 0 4px; color: #b0154f; font-weight: 700; }
+form .form-control { border-color: var(--pink); font-size: 17px; }
+form .btn { width: 100%; margin-top: 20px; padding: 10px; font-size: 18px; }
+.error { margin: 14px 0 0; color: #b30d22; font-weight: 600; }
+
+/* Fenêtres modales : partagées par les 3 composants fils de todo-list */
+.modal-back { position: fixed; inset: 0; z-index: 10; display: flex; padding: 20px; overflow: auto; background: rgb(42 18 36 / 60%); }
+.modal-box { width: 100%; max-width: 460px; margin: auto; padding: 24px; background: #fff; border-radius: 6px; }
+.modal-box header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.modal-box p { margin-bottom: 10px; font-size: 18px; overflow-wrap: anywhere; }

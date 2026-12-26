@@ -1,0 +1,33 @@
+<p class="message" *ngIf="todos().length === 0">{{ message() }}</p>
+
+<ul>
+  <!-- app-todo : la directive (ombre) ; | todo : le pipe (contour rouge si l'échéance est proche) -->
+  <li *ngFor="let todo of todos()" app-todo [style.outline]="todo.end_date | todo">
+    <!-- La date d'échéance, comme une feuille de calendrier -->
+    <time class="day">
+      <span>{{ todo.end_date | date:'MMM' }}</span>
+      <b>{{ todo.end_date | date:'d' }}</b>
+    </time>
+
+    <fa-icon class="state" [icon]="todo.done ? faCheck : faX" [class.done]="todo.done"
+             [title]="todo.done ? 'Done' : 'Not done'"></fa-icon>
+    <span class="name">{{ todo.name }}</span>
+
+    <div class="actions">
+      <button type="button" (click)="showDetail(todo)" [attr.aria-label]="'Details of ' + todo.name"><fa-icon [icon]="faList"></fa-icon></button>
+      <button type="button" (click)="showUpdate(todo)" [attr.aria-label]="'Update ' + todo.name"><fa-icon [icon]="faPenToSquare"></fa-icon></button>
+      <button type="button" (click)="deleteTodo(todo)" [attr.aria-label]="'Delete ' + todo.name"><fa-icon [icon]="faTrash"></fa-icon></button>
+    </div>
+  </li>
+</ul>
+
+<!-- Les fenêtres : 3 composants fils.
+     [todo] : le père donne la tâche au fils ; (closed) et (saved) : le fils prévient le père -->
+<app-todo-detail *ngIf="selectedTodo() as todo" [todo]="todo"
+                 (closed)="selectedTodo.set(null)" (saved)="selectedTodo.set($event); loadTodos()"></app-todo-detail>
+
+<app-update-todo *ngIf="todoToUpdate() as todo" [todo]="todo"
+                 (closed)="todoToUpdate.set(null)" (saved)="loadTodos()"></app-update-todo>
+
+<app-todo-template-driven-form *ngIf="todoService.newFormVisible()"
+                 (closed)="todoService.newFormVisible.set(false)" (saved)="loadTodos()"></app-todo-template-driven-form>

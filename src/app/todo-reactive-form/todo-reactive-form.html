@@ -1,0 +1,13 @@
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <h2>Sign in</h2>
+  <p *ngIf="demo">Demo account: mail@gmail.com, password bingo</p>
+
+  <label for="login">Login</label>
+  <input class="form-control" id="login" type="email" placeholder="user@gmail.com" autocomplete="username" formControlName="login">
+
+  <label for="password">Password</label>
+  <input class="form-control" id="password" type="password" autocomplete="current-password" formControlName="password">
+
+  <p class="error" role="alert" *ngIf="error()">{{ error() }}</p>
+  <button class="btn btn-dark" type="submit" [disabled]="loginForm.invalid">Login</button>
+</form>

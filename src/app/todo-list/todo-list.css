@@ -1,0 +1,26 @@
+ul { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+li { display: flex; align-items: center; gap: 16px; padding-right: 14px; background: #fff; border-radius: 6px; }
+.day {
+  flex: 0 0 72px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background: var(--tint);
+  border-radius: 6px 0 0 6px;
+  overflow: hidden;
+}
+.day span { padding: 3px 0; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; }
+.day b { padding: 6px 0 10px; font-size: 34px; font-weight: 800; line-height: 1; }
+.state { width: 20px; text-align: center; color: #d3122a; font-size: 18px; }
+.state.done { color: #14803c; }
+.name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 20px; font-weight: 600; }
+.actions { display: flex; }
+.actions button { width: 44px; height: 44px; border: 0; border-radius: 6px; background: none; color: var(--ink); font-size: 18px; }
+.actions button:hover { background: var(--tint); color: var(--pink); }
+.message { font-size: 20px; }
+@media (max-width: 520px) {
+  li { flex-wrap: wrap; gap: 6px 12px; padding: 0 8px 0 0; }
+  .actions { width: 100%; justify-content: flex-end; }
+  .day { align-self: flex-start; }
+}
